@@ -14,5 +14,6 @@
 * 
 
 # マークダウン形式の書き方
-* [Markdown記法 チートシート(公式)](https://gist.github.com/mignonstyle/083c9e1651d7734f84c99b8cf49d57fa)
+* [公式Doc](https://docs.github.com/ja/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
+* [Markdown記法 チートシート](https://gist.github.com/mignonstyle/083c9e1651d7734f84c99b8cf49d57fa)
 * [Markdown記法 チートシート(Qiita)](https://qiita.com/Qiita/items/c686397e4a0f4f11683d)
