@@ -2,8 +2,53 @@
 
 「JavaScript XML」の略で、React要素を生成するJavaScriptの拡張構文です。HTMLタグが使用でき、JavaScriptに直接HTML/XLMと似た記述ができます。
 
-ただし、classなどJavaScriptでは予約語にあたるものなどの一部使用できないものがあります。
+また、複雑で分かりにくいReact要素をシンプルに見やすくしてくれるものです。
 
+**JSXを使わないコード**
+```jsx
+const App = () => {
+  return React.createElement(
+  'div','{}',[
+      React.createElement(
+          'h2','{}',"Hello!"
+      ),
+      React.createElement(
+          'h4','{}',
+          "React sample page"
+      ),
+      React.createElement(
+          'ul','{}',[
+              React.createElement(
+                  'li','{}',
+                  "First"
+              ),
+              React.createElement(
+                  'li','{}',
+                  "Second"
+              ),
+          ]
+      ),
+  ])
+}
+```
+
+**JSXを使ったコード**
+```jsx
+const App = () => {
+    return (
+      <div>
+        <h2>Hello!</h2>
+        <h4>React sample page</h4>
+        <ul>
+            <li>First</li>
+            <li>Second</li>
+        </ul>
+      </div>
+    )
+}
+```
+
+同じ内容でもこんなにも見やすさが変わります。
 
 # JSXのルール
 
