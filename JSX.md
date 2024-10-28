@@ -168,6 +168,93 @@ const App = (
 );
 ```
 
+## 式
+
+### 基本式　
+
+JavaScriptの式をJSX内部に埋め込むためには、波カッコ{}を使います。式としての評価結果が挿入されます。
+
+例
+```jsx
+const name = "田中太郎";
+const greeting = <h1>こんにちは {name}</h1>;
+// 描画結果: <h1>こんにちは 田中太郎</h1>
+```
+
+### 条件式
+
+JavaScriptのif文は式ではなく文であるため、条件式が必要な場合には三項演算子を用います。
+
+例
+```jsx
+const User = true;
+const greet = User ? <h1>Welcom</h1> : <h1>sign up</h1>
+// trueの場合/Welcome、falseの場合/sign upと表示される。
+```
+
+## 反復処理
+
+JSX内ではfor-ofループなどを直接使用できないため、反復処理を行う場合Array.prototype.map関数などの式を利用します。  
+この例では`<li>`要素で構成された配列が作成され、`<ul>`要素に展開されています。
+
+例
+```jsx
+const numbers = [1, 2, 3];
+const list = (
+    <ul>
+      {numbers.map((number) => (  //numbersの要素を順にnumberに引数として受け取っている。
+        <li key={number.toString()}>{number}</li>
+      ))}
+    </ul>
+);
+```
+
+## 関数
+
+関数を使うこともできます。  
+例としてstyle属性を関数として呼び出すこともできます。
+
+例
+```jsx
+const style = {
+    fontSize:"20pt",
+    fontWeight: "bold",
+    color:"red",
+}
+
+const App = () => {
+    return (
+        <h1 style={style}>Hello!</h1>
+    )
+}
+export default App;
+```
+
+## 配列
+
+配列も使うことができ、例えば`<ul>`や`<ol>`でいくつもの`<li>`を並べてリストを作るとします。  
+その時、あらかじめ表示する`<li>`を配列に用意しておくことで簡単にそれを表示できるようになります。
+
+例
+```jsx
+const data = [
+    <li>One</li>,
+    <li>Two</li>,
+    <li>Three</li>
+]
+
+const App = () => {
+    return (
+      <div>
+        <ol>
+          {data}    
+        </ol>
+      </div>
+    )
+}
+export default App;
+```
+
 # JSXを使用するにあたっての注意点(ルール)
 
 JSXにある決まりをいくつかピックアップしました。
@@ -205,7 +292,7 @@ export default App;
 このように並列になっていると、「２つのエレメントを作ろうとしている」としてエラーになってしまいます。  
 なので良い例のように`<div>...</div>`で囲い、**最上位の要素は一つ**にしましょう。  
 
-もし`<div>`～`</div>`を使いたくないときはフラグメントの`<>...</>`で代用することもできます。
+もし`<div>...</div>`を使いたくないときはフラグメントの`<>...</>`で代用することもできます。
 
 
 ## 要素は閉じる
@@ -213,6 +300,7 @@ export default App;
 HTMLでは閉じる必要がない要素でも、JSXでは必ず閉じる必要があります。  
 HTMLでは`<hr>`は閉じなくても良いですが、JSXでは`<hr />`としなければなりません。  
 
+例
 ```jsx
 function App() {
   return (
@@ -225,13 +313,13 @@ function App() {
 }
 ```
 
-
 ## class は className と書く
 
 JSXでは`<div class="○○">`というのを`<div className="○○">`と書く必要があります。  
 なぜかというと、JSXはJavaScriptの値であり、JavaScriptにはclassという予約語があるからです。  
 そのため、`<div class="○○">`と書いてしまうと予約語のclassと混合してしまいわからなくなってしまいます。  
 
+例
 ```jsx
 function App() {
   return (
@@ -247,6 +335,7 @@ function App() {
 
 HTMLのように
 
+例
 ```jsx
 // Error
 function App() {
@@ -262,6 +351,7 @@ function App() {
 と書くとエラーとなってしまう。  
 よって、`style`属性の値は文字列ではなく、キャメルケースのプロパティを持つオブジェクトとして指定する必要があります。
 
+例
 ```jsx
 // No Error
 function App() {
