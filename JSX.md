@@ -50,6 +50,60 @@ const App = () => {
 
 同じ内容でもこんなにも見やすさが変わります。
 
+
+# JSX構文
+
+## 要素
+
+JSXでは、例のように要素（タグ）を使ってコンポーネントを表現することができます。
+
+例
+```jsx
+const heading = <h1>Hello</h1>;
+```
+
+### 入れ子の要素
+
+JSX要素はHTMLのように入れ子することができます。
+要素に直接テキストを書くことも可能です。
+
+例
+```jsx
+const element = (
+    <div>
+      <h1>React<h1>
+      <br />
+      <h2>Start<h2>
+    </div>
+  );
+```
+
+### 空白と要素
+
+JSXでは要素間のスペースは無視されます。
+
+例
+```jsx
+const element = (
+    <p>
+      This is a
+      <strong>pen</strong>
+    </p>
+);
+```
+
+これの描画結果は「This is apen」です。「This is a pen」としたい場合は以下のようにしてください。
+
+例
+```jsx
+const element = (
+    <p>
+      This is a{" "}
+      <strong>pen</strong>
+    </p>
+);
+```
+
 # JSXのルール
 
 JSXにはいくつかのルールがあります。ルールに従ってJSXを使っていきましょう。
@@ -63,12 +117,12 @@ JSXにはいくつかのルールがあります。ルールに従ってJSXを�
 ```jsx
 // No Error
 function App() {
-  return (
-    <div>
-      <h1>React</h1>
-      <p>アウトプット</p>;
-    </div>
-  );
+    return (
+      <div>
+        <h1>React</h1>
+        <p>アウトプット</p>;
+      </div>
+     );
 }
 export default App;
 ```
@@ -77,7 +131,7 @@ export default App;
 ```jsx
 // Error
 function App() {
-  return <h1>React</h1><p>アウトプット</p>;
+    return <h1>React</h1><p>アウトプット</p>;
 }
 export default App;
 ```
@@ -124,7 +178,36 @@ function App() {
 }
 ```
 
-つづき
+## style 属性の値は{{}}の中に書く
+
+HTMLのように
+
+```jsx
+// Error
+function App() {
+  return (
+    <div>
+      <h1 style="color:red; font-size:48px;">React</h1>
+      <p>アウトプット</p>;
+    </div>
+  );
+}
+```
+
+と書くとエラーとなってしまう。  
+よって、`style`属性の値は文字列ではなく、キャメルケースのプロパティを持つオブジェクトとして指定する必要があります。
+
+```jsx
+// No Error
+function App() {
+  return (
+    <div>
+      <h1 style={{ color: "red", fontSize: "48px" }}>React</h1>
+      <p>アウトプット</p>;
+    </div>
+  );
+}
+```
 
 
 # 要素
