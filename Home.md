@@ -8,6 +8,8 @@
 ↓↓↓  
 [アンケートリンク](https://forms.gle/6j3D5enC46pEjxPo7)
 
+[アンケート2](https://forms.gle/u4w9TuCvdPR9Y6Xd9)
+
 
 # 注意点
 * このWikiはマークダウン形式で記述されています。
